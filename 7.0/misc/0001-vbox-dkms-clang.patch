@@ -1,0 +1,24 @@
+From 67d96752136916cb648d21bc11f9f173c6eb720f Mon Sep 17 00:00:00 2001
+From: parker-research <166864283+parker-research@users.noreply.github.com>
+Date: Thu, 23 Apr 2026 20:01:14 -0600
+Subject: [PATCH] HACK: Fix VirtualBox bug with LTO symbols
+
+---
+ kernel/kallsyms.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/kernel/kallsyms.c b/kernel/kallsyms.c
+index aec2f0685..52edbc6fc 100644
+--- a/kernel/kallsyms.c
++++ b/kernel/kallsyms.c
+@@ -224,7 +224,7 @@ static int kallsyms_lookup_names(const char *name,
+ }
+ 
+ /* Lookup the address for this symbol. Returns 0 if not found. */
+-unsigned long kallsyms_lookup_name(const char *name)
++unsigned long __nocf_check kallsyms_lookup_name(const char *name)
+ {
+ 	int ret;
+ 	unsigned int i;
+-- 
+2.54.0
