@@ -16,7 +16,7 @@ index aec2f0685..52edbc6fc 100644
  
  /* Lookup the address for this symbol. Returns 0 if not found. */
 -unsigned long kallsyms_lookup_name(const char *name)
-+unsigned long __nocf_check kallsyms_lookup_name(const char *name)
++unsigned long __attribute__((indirect_return)) kallsyms_lookup_name(const char *name)
  {
  	int ret;
  	unsigned int i;
